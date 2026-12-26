@@ -1,16 +1,19 @@
 package software.ulpgc.katas;
 
 import java.time.LocalDate;
+import java.time.Period;
 
 public record Person(String name, LocalDate birthDate) {
-    public static final double DAYS_PER_YEAR = 365.25;
-
-    public int age() {
-        return toYears(LocalDate.now().toEpochDay() - birthDate.toEpochDay());
+    public Person {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("El nombre no puede estar vacío");
+        }
+        if (birthDate == null || birthDate.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("La fecha de nacimiento no es válida");
     }
 
-    private int toYears(long days) {
-        return (int) (days / DAYS_PER_YEAR);
+    public int age() {
+        return Period.between(birthDate, LocalDate.now()).getYears();
     }
 }
 
