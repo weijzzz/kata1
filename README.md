@@ -47,7 +47,7 @@ Error controlado: La fecha de nacimiento no es válida
 | Repetición | Entidad / método | Variación | Problemas | Etiqueta |
 |---|---|---|---|---|
 | Clase (guiada)  | Person / age | Hecha en clase con el profesor | – | – |
-| 1  | Person / age | Period y validación | [problemas] | rep1 |
+| 1  | Person / age | Period y validación | Ninguno | rep1 |
 
 ## Atajos de IntelliJ utilizados
 | Atajo | Acción |
@@ -83,4 +83,6 @@ java -cp out software.ulpgc.katas.Main
 
 ## Vídeo
 Pendiente.                                    
-                
+## Notas sobre el JDK
+El `pom.xml` de la versión de clase usaba source/target 27. Se cambió a          
+release 25 para que compile con cualquier JDK 25 o superior.
