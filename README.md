@@ -100,4 +100,4 @@ Pendiente.
 
 ## Notas sobre el JDK
 El `pom.xml` de la versión de clase usaba source/target 27. Se cambió a
-release 25 para que compile con cualquier JDK 25 o superior.25 o superior.
+release 25 para que compile con cualquier JDK 25 o superior.
