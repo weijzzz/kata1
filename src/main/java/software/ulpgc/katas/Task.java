@@ -12,6 +12,7 @@ public record Task(String title, LocalDate dueDate) {
             throw new IllegalArgumentException("La fecha límite es obligatoria");
         }
     }
+
     public long daysLeft() {
         return ChronoUnit.DAYS.between(LocalDate.now(), dueDate);
     }
