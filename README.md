@@ -3,7 +3,7 @@
 ## Objetivo
 Microproyecto Java para practicar el uso de IntelliJ IDEA (crear, ejecutar,
 navegar, depurar y refactorizar) y el flujo básico de Git y GitHub.
-El programa crea una persona, calcula su edad y muestra el resultado.
+El programa crea un empleado, calcula su antigüedad y muestra el resultado.
 
 ## Requisitos
 - JDK 25 o superior (desarrollado con JDK 27; el `pom.xml` usa release 25).
@@ -21,17 +21,18 @@ javac -d out src/main/java/software/ulpgc/katas/*.java
 java -cp out software.ulpgc.katas.Main
 ```
 
-Salida esperada (la edad depende de la fecha de ejecución):
+Salida esperada (la antigüedad depende de la fecha de ejecución):
 
 ```
-Lucía nació el 2005-06-19 y tiene 21 años
-Error controlado: La fecha de nacimiento no es válida
+Carlos fue contratado el 2015-03-10 y lleva 11 años en la empresa
+Error controlado: La fecha de contratación no es válida
 ```
 
 ## Estructura
-- `src/main/java/software/ulpgc/katas/Person.java`: entidad de dominio (record)
-  con nombre y fecha de nacimiento. Sus campos son `private final`. El
-  constructor compacto valida los datos y `age()` es el método derivado.
+- `src/main/java/software/ulpgc/katas/Employee.java`: entidad de dominio
+  (record) con nombre y fecha de contratación. Sus campos son `private final`.
+  El constructor compacto valida los datos y `yearsOfService()` es el método
+  derivado.
 - `src/main/java/software/ulpgc/katas/Main.java`: punto de entrada. Solo crea
   objetos, invoca sus métodos y muestra el resultado.
 
@@ -39,15 +40,17 @@ Error controlado: La fecha de nacimiento no es válida
 - Rama principal: `main` (versión final evaluable).
 - Rama de trabajo: `develop`.
 - En cada repetición: clonar el repositorio, trabajar en `develop` con commits
-  pequeños (prefijo `repN:`), integrar en `main` con
-  `git merge --no-ff develop`, hacer push de ambas ramas y crear la etiqueta
-  `repN`.
+  pequeños (prefijo `repN:`), integrar en `main`, hacer push de ambas ramas y
+  crear la etiqueta `repN`.
+- La repetición 1 se integró con fast-forward. Desde la repetición 2 se usa
+  `git merge --no-ff develop` para que la integración quede visible.
 
 ## Repeticiones
 | Repetición | Entidad / método | Variación | Problemas | Etiqueta |
 |---|---|---|---|---|
-| Clase (guiada)  | Person / age | Hecha en clase con el profesor | – | – |
-| 1  | Person / age | Period y validación | Ninguno | rep1 |
+| Clase (guiada) | Person / age | Hecha en clase con el profesor | – | – |
+| 1 | Person / age | Period y validación | Ninguno | rep1 |
+| 2 | Employee / yearsOfService | Otra entidad | Ninguno | rep2 |
 
 ## Atajos de IntelliJ utilizados
 | Atajo | Acción |
@@ -55,6 +58,8 @@ Error controlado: La fecha de nacimiento no es válida
 | Alt+Insert | Crear paquete, clase o record |
 | Alt+Enter | Importar clases y aplicar correcciones |
 | main / sout + Tab | Generar el método main y println |
+| Ctrl+N / Ctrl+E / Ctrl+B | Buscar clase / archivos recientes / ir a la definición |
+| Ctrl+Alt+L | Dar formato al código |
 | Ctrl+F9 | Compilar el proyecto |
 | Shift+F10 / Shift+F9 | Ejecutar / depurar |
 | Shift+F6 | Renombrar (refactorización) |
@@ -65,12 +70,12 @@ Error controlado: La fecha de nacimiento no es válida
 
 ## Verificación
 - Ejecutado desde IntelliJ y desde la configuración de ejecución guardada.
-- Breakpoints en el constructor y en `age()`:
+- Breakpoints en el constructor y en `yearsOfService()`:
 
 ![Depuración](docs/depuracion.png)
 
-- Refactorización con Shift+F6: `birthday` -> `birthDate`.
-- Caso de borde: una fecha de nacimiento futura lanza una
+- Refactorización con Shift+F6: método `print` -> `printSummary`.
+- Caso de borde: una fecha de contratación futura lanza una
   `IllegalArgumentException` controlada.
 - Comprobación en una carpeta limpia:
 
@@ -82,7 +87,8 @@ java -cp out software.ulpgc.katas.Main
 ```
 
 ## Vídeo
-Pendiente.                                    
+Pendiente.
+
 ## Notas sobre el JDK
-El `pom.xml` de la versión de clase usaba source/target 27. Se cambió a          
+El `pom.xml` de la versión de clase usaba source/target 27. Se cambió a
 release 25 para que compile con cualquier JDK 25 o superior.
