@@ -1,8 +1,7 @@
 package software.ulpgc.katas;
 
-import  java.time.LocalDate;
-import  java.time.Period;
-
+import java.time.LocalDate;
+import java.time.Period;
 
 public record Employee(String name, LocalDate hireDate) {
     public Employee {
