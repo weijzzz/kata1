@@ -4,17 +4,19 @@ import java.time.LocalDate;
 
 public class Main {
     static void main() {
-        Employee carlos = new Employee("Carlos", LocalDate.of(2015, 3, 10));
-        printSummary(carlos);
+        Task pending = new Task("Entregar la kata 1", LocalDate.now().plusDays(7));
+        printSummary(pending);
+        Task overdue = new Task("Leer el enunciado", LocalDate.now().minusDays(3));
+        printSummary(overdue);
         try {
-            new Employee("Futuro", LocalDate.now().plusDays(1));
+            new Task(" ", LocalDate.now());
         } catch (IllegalArgumentException e) {
             System.out.println("Error controlado: " + e.getMessage());
         }
     }
 
-    private static void printSummary(Employee employee) {
-        System.out.println(employee.name() + " fue contratado el " + employee.hireDate()
-                + " y lleva " + employee.yearsOfService() + " años en la empresa");
+    private static void printSummary(Task task) {
+        System.out.println(task.title() + " vence el " + task.dueDate()
+                + ". Días restantes: " + task.daysLeft());
     }
 }
